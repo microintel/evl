@@ -616,43 +616,6 @@ body.studying #net.on { display: none; }
 /* ---------- word family (sheet + buttons) ---------- */
 .reel-actions, .fc-actions { display: flex; gap: 14px; justify-content: center; align-items: center; }
 .reels-round.fam-btn { background: rgba(255, 255, 255, .22); color: #fff; border: 0; padding: 0; }
-.fam-overlay { position: fixed; inset: 0; z-index: 300; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .5); opacity: 0; transition: opacity .2s; }
-.fam-overlay.show { opacity: 1; }
-.fam-sheet { width: min(620px, 100%); max-height: 86dvh; display: flex; flex-direction: column; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; transform: translateY(30px); transition: transform .25s cubic-bezier(.2, .9, .3, 1); padding-bottom: env(safe-area-inset-bottom); }
-.fam-overlay.show .fam-sheet { transform: none; }
-@media (min-width: 700px) { .fam-overlay { align-items: center; } .fam-sheet { border-radius: 24px; border-bottom: 1px solid var(--line); max-height: 80dvh; } }
-.fam-grab { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 8px auto 0; }
-.fam-head { display: flex; align-items: center; gap: 4px; padding: 6px 10px 6px 10px; }
-.fam-head-t { flex: 1; min-width: 0; text-align: center; }
-.fam-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.fam-title { margin: 0; font-size: 24px; font-weight: 780; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.fam-body { overflow-y: auto; padding: 4px 18px 22px; display: grid; gap: 18px; align-content: start; }
-.fam-sec h3 { margin: 0 0 8px; font-size: 14px; font-weight: 750; display: flex; align-items: baseline; gap: 8px; }
-.fam-sec h3 small { color: var(--muted); font-weight: 600; font-size: 12px; }
-.fam-sec > * + * { margin-top: 8px; }
-.fam-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.fam-chip { min-height: 34px; padding: 0 13px; border-radius: 99px; border: 1px solid transparent; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 14px; font-weight: 650; }
-.fam-chip.opp { background: var(--bad-soft); color: var(--bad); }
-.fam-chip:active { transform: scale(.96); }
-.fam-groups { display: grid; gap: 10px; }
-.fam-group small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
-.fam-forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
-.fam-form { padding: 10px 12px; border-radius: 14px; background: var(--surface2); display: grid; gap: 2px; }
-.fam-form small { color: var(--muted); font-size: 11px; font-weight: 700; }
-.fam-form strong { font-size: 16px; overflow-wrap: anywhere; }
-.fam-tenses { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.fam-tenses div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; font-size: 14px; }
-.fam-tenses div + div { border-top: 1px solid var(--line); }
-.fam-tenses span { color: var(--muted); }
-.fam-tenses b { font-weight: 650; text-align: right; }
-.fam-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.fam-plus { color: var(--muted); font-weight: 700; }
-.fam-part { display: grid; gap: 1px; justify-items: center; padding: 8px 14px; border-radius: 14px; background: var(--surface2); }
-.fam-part strong { font-size: 18px; }
-.fam-part small { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-.fam-part.root { background: var(--good-soft); } .fam-part.root strong { color: var(--good); }
-.fam-part.prefix, .fam-part.suffix, .fam-part.infix { background: var(--warn-soft); } .fam-part.prefix strong, .fam-part.suffix strong, .fam-part.infix strong { color: var(--warn); }
-.fam-origin { margin: 0; font-size: 14px; color: var(--muted); }
 .fam-btn { color: var(--accent); }
 
 /* ---------- rewards ---------- */
@@ -845,3 +808,37 @@ details.practice .modes { margin-top: 8px; }
 
 /* Doherty: instant press feedback everywhere */
 .btn:active, .opt:active, .chip:active, .seg button:active, .icon-btn:active { transform: scale(.96); transition: transform .06s; }
+
+/* ---------- word family sheet ---------- */
+html.fam-open, html.fam-open body { overflow: hidden; }
+.fam-overlay { position: fixed; inset: 0; z-index: 300; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .5); opacity: 0; transition: opacity .2s; overscroll-behavior: contain; touch-action: none; }
+.fam-overlay.show { opacity: 1; }
+.fam-sheet { width: min(560px, 100%); max-height: 82dvh; display: flex; flex-direction: column; background: var(--surface); color: var(--text); border-radius: 24px 24px 0 0; transform: translateY(30px); transition: transform .25s cubic-bezier(.2, .9, .3, 1); padding-bottom: env(safe-area-inset-bottom); overflow: hidden; }
+.fam-overlay.show .fam-sheet { transform: none; }
+@media (min-width: 700px) { .fam-overlay { align-items: center; } .fam-sheet { border-radius: 24px; max-height: 80dvh; } }
+.fam-grab { flex: none; width: 36px; height: 4px; border-radius: 4px; background: var(--line); margin: 8px auto 0; }
+.fam-head { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px 10px 8px; }
+.fam-head-t { flex: 1; min-width: 0; text-align: center; }
+.fam-eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fam-title { margin: 0; font-size: 26px; font-weight: 780; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.fam-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 22px; border-top: 1px solid var(--line); padding-top: 16px; }
+.fam-sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; text-align: center; }
+.fam-ipa { font-size: 20px; font-weight: 650; }
+.fam-meta { font-size: 13px; color: var(--muted); }
+.fam-sec h3 { margin: 0 0 10px; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fam-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fam-chip { min-height: 36px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; }
+.fam-chip.opp { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
+button.fam-chip { cursor: pointer; }
+button.fam-chip:active { transform: scale(.96); }
+.fam-chip.static { cursor: default; }
+.fam-head::before { content: ''; flex: none; width: 44px; order: 0; }
+.fam-head:has(> .icon-btn:first-child:not([hidden]))::before { display: none; }
+.fam-groups { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: start; }
+.fam-group { display: contents; }
+.fam-group small { padding-top: 9px; min-width: 76px; color: var(--muted); font-size: 13px; font-weight: 650; }
+.fam-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.fam-form { padding: 10px 12px; border-radius: 14px; background: var(--surface2); display: grid; gap: 2px; }
+.fam-form small { color: var(--muted); font-size: 11px; font-weight: 700; }
+.fam-form strong { font-size: 16px; overflow-wrap: anywhere; }
+.fam-empty { margin: 0; font-size: 14px; color: var(--muted); }

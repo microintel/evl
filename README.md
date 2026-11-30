@@ -23,7 +23,8 @@ It remembers what you know and what you find tricky, and brings words back at th
 
 - **Study list by list** – Pick a list and learn its 20 words at your own pace.
 - **See what each word means** – Tap any word to read its definitions and example sentences.
-- **Hear how it sounds** – Tap the speaker icon to listen to the pronunciation.
+- **Hear how it sounds** – Tap the speaker icon to hear a recorded pronunciation (or your device's voice when offline). The IPA spelling is shown too.
+- **Word family** – Tap the family icon to see verb tenses, synonyms, opposites and related words.
 - **Practice in different ways**
   - **Flashcards** – flip through words and check yourself
   - **Quiz** – choose the right meaning
@@ -54,13 +55,13 @@ On a computer, EVL shows a sidebar for easy navigation. On a phone, it shows tab
 
 ## Works offline
 
-After you have opened EVL once, it keeps working without internet. Word lists and your progress are always available. Definitions you have already looked up are saved too, so you can read them again offline.
+After you have opened EVL once, it keeps working without internet. Word lists, meanings, examples, pronunciation guides, word families and your progress are all stored on your device. Recorded pronunciation audio you have already played is remembered too.
 
 ## Your progress is private
 
 - Everything is saved **on your own device**. There are no accounts and no sign-up.
 - Your progress is not sent to any server.
-- Word definitions are fetched from the free [dictionaryapi.dev](https://dictionaryapi.dev) service.
+- Word data comes from real dictionaries (see **Where the word data comes from**). The only online request is to the free [dictionaryapi.dev](https://dictionaryapi.dev) service, for recorded pronunciation and a few extra examples, and it sends just the word.
 
 > **Good to know:** Because progress lives on your device, clearing your browser data will erase it. Use the backup feature below to keep it safe.
 
@@ -89,14 +90,27 @@ Yes.
 **Do I need to create an account?**
 No. Just open it and start learning.
 
-**The definition says "Offline". What do I do?**
-That word's definition hasn't been downloaded yet. Connect to the internet and tap **Retry**.
+**A word says "Offline". What do I do?**
+A few small words (like *among* or *nor*) aren't in the built-in dictionary and are fetched online the first time. Connect to the internet and tap **Retry**.
 
 **I can't hear any sound.**
 Check that **Audio** is turned on in **Progress → Settings**, and that your device volume is up.
 
 **My progress disappeared.**
 This can happen if browser data was cleared. Restore it with **Import** if you made a backup.
+
+## Where the word data comes from
+
+Everything is real dictionary data, nothing is AI-written or guessed. It is built once with `tools/build_lexicon.py` and saved in `lexicon.json`:
+
+| What | Source |
+| --- | --- |
+| Meanings, example sentences, synonyms, opposites, word family | [Princeton WordNet 3.0](https://wordnet.princeton.edu) |
+| Pronunciation (IPA) and syllables | [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) |
+| Verb tenses, irregular plurals, -er / -est forms | [lemminflect](https://github.com/bjascob/LemmInflect) |
+| Recorded audio, extra examples, words WordNet lacks | [dictionaryapi.dev](https://dictionaryapi.dev) (live) |
+
+To rebuild: `pip install wn==0.0.23 cmudict lemminflect` then `python3 tools/build_lexicon.py`.
 
 ---
 
