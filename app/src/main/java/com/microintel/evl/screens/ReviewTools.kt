@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -23,9 +24,9 @@ import com.microintel.evl.ui.*
 
 @Composable
 fun ReviewScreen(nav: NavController) {
-    Store.rev
-    val due = Store.dueIds().size
-    val up = Store.upcoming()
+    val rev = Store.rev
+    val due = remember(rev) { Store.dueIds().size }
+    val up = remember(rev) { Store.upcoming() }
     var mode by rememberSaveable { mutableStateOf("mixed") }
     Page {
         PageHead("Review")
@@ -54,8 +55,8 @@ fun ReviewScreen(nav: NavController) {
 
 @Composable
 fun ToolsScreen(nav: NavController) {
-    Store.rev
-    val due = Store.dueIds().size
+    val rev = Store.rev
+    val due = remember(rev) { Store.dueIds().size }
     @Composable fun card(route: String, ic: Int, title: String, sub: String, hot: Boolean = false) {
         EvlCard(Modifier.fillMaxWidth(), onClick = { nav.navigate(route) }, border = if (hot) C.warn else C.line) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {

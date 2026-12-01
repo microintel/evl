@@ -41,17 +41,18 @@ private val GOALS = listOf(10, 20, 30, 50, 100)
 
 @Composable
 fun ProgressScreen(nav: NavController) {
-    Store.rev
+    val rev = Store.rev
     val ctx = LocalContext.current
-    val t = Store.totals()
     val s = Store.settings
-    val acc = Store.accuracy()
-    val days = Store.recentDays(14)
-    val maxDay = maxOf(1, days.maxOf { it.reviewed })
-    val boxes = Store.boxCounts()
-    val maxBox = maxOf(1, boxes.max())
-    val hard = Store.hardest(10)
-    val completed = Words.lists.count { Store.listStats(it).learnt == it.words.size }
+    // statistics are computed once per progress change, not on every recomposition
+    val t = remember(rev) { Store.totals() }
+    val acc = remember(rev) { Store.accuracy() }
+    val days = remember(rev) { Store.recentDays(14) }
+    val maxDay = remember(days) { maxOf(1, days.maxOf { it.reviewed }) }
+    val boxes = remember(rev) { Store.boxCounts() }
+    val maxBox = remember(boxes) { maxOf(1, boxes.max()) }
+    val hard = remember(rev) { Store.hardest(10) }
+    val completed = remember(rev) { Words.lists.count { Store.listStats(it).learnt == it.words.size } }
     var name by remember { mutableStateOf(s.name) }
     var confirmReset by remember { mutableStateOf(false) }
 

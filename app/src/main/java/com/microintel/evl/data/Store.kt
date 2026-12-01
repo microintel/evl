@@ -17,7 +17,7 @@ class Settings {
     var theme by mutableStateOf("auto")       // "light" (White) | "dark" (Black); "auto" only until first start
 }
 
-class ListStats(val new: Int, val learning: Int, val mastered: Int, val due: Int, val total: Int, val read: Int, val learnt: Int)
+data class ListStats(val new: Int, val learning: Int, val mastered: Int, val due: Int, val total: Int, val read: Int, val learnt: Int)
 class Totals(val new: Int, val learning: Int, val mastered: Int, val total: Int)
 class DayRow(val date: String, val reviewed: Int, val right: Int, val day: LocalDate)
 class Upcoming(val tomorrow: Int, val week: Int, val later: Int)
@@ -42,7 +42,15 @@ object Store {
     var rev by mutableIntStateOf(0); private set
     private val subs = ArrayList<() -> Unit>()
     fun subscribe(fn: () -> Unit) { subs.add(fn) }
-    private fun emit() { rev++; subs.toList().forEach { it() } }
+    /** Per-list change counters: a list screen reads only its own, so progress in one list doesn't redraw others. */
+    private val listRevs = HashMap<Int, androidx.compose.runtime.MutableIntState>()
+    private fun lrs(id: Int) = listRevs.getOrPut(id) { mutableIntStateOf(0) }
+    fun listRev(id: Int): Int = lrs(id).intValue
+    private fun emit(listId: Int = -1) {
+        rev++
+        if (listId >= 0) lrs(listId).intValue++ else listRevs.values.forEach { it.intValue++ }
+        subs.toList().forEach { it() }
+    }
 
     var persistent = true; private set
     var saveErrors by mutableIntStateOf(0); private set
@@ -107,7 +115,7 @@ object Store {
         opened.add(id)
         val s = JSONArray(opened.toList()).toString()
         safe { db.metaPut("opened", s) }
-        emit()
+        emit(Words.index[id]?.list ?: -1)
         return true
     }
 
@@ -130,18 +138,21 @@ object Store {
         if (correct) d.right++
         daily[k] = d
         safe { db.putDaily(d) }
-        emit()
+        emit(w.list)
     }
 
     /* ---------- queries ---------- */
     fun listStats(list: WordList): ListStats {
+        // one pass, one map lookup per word (same results as status()/level()/isDue())
         var n = 0; var l = 0; var m = 0; var due = 0; var read = 0; var learnt = 0
+        val now = System.currentTimeMillis()
         for (w in list.words) {
-            when (status(w.id)) { "new" -> n++; "learning" -> l++; else -> m++ }
-            if (isDue(w.id)) due++
-            val lv = level(w.id)
-            if (lv != "new") read++
-            if (lv == "learnt" || lv == "mastered") learnt++
+            val r = recs[w.id]
+            if (r == null) { n++; if (opened.contains(w.id)) read++; continue }
+            read++
+            if (r.box >= MASTERED) m++ else l++
+            if (r.box >= 1) learnt++
+            if (r.due <= now) due++
         }
         return ListStats(n, l, m, due, list.words.size, read, learnt)
     }
@@ -285,6 +296,6 @@ object Store {
         ids.forEach { recs.remove(it); opened.remove(it) }
         val openedJson = JSONArray(opened.toList()).toString()
         safe { db.deleteWords(ids); db.metaPut("opened", openedJson) }
-        emit()
+        emit(listId)
     }
 }

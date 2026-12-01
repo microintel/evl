@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,14 +50,14 @@ private fun StatCard(label: String, value: String, level: String?, modifier: Mod
 
 @Composable
 fun HomeScreen(nav: NavController) {
-    Store.rev                                   // refresh when progress changes
-    val t = Store.totals()
-    val due = Store.dueIds().size
+    val rev = Store.rev                         // refresh when progress changes
+    val t = remember(rev) { Store.totals() }
+    val due = remember(rev) { Store.dueIds().size }
     val day = Store.today()
     val goal = Store.settings.goal
     val streak = Rewards.streak()
     val frz = Rewards.freezes
-    val next = Store.nextList()
+    val next = remember(rev) { Store.nextList() }
 
     LaunchedEffect(Unit) {
         val note = Rewards.takeNotice()
