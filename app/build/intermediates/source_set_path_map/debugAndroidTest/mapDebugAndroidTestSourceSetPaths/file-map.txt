@@ -1,0 +1,4 @@
+com.microintel.evl.test.app-androidTest-0 /home/vignesh-d/Desktop/evl/app/build/generated/res/resValues/androidTest/debug
+com.microintel.evl.test.app-mergeDebugAndroidTestResources-1 /home/vignesh-d/Desktop/evl/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+com.microintel.evl.test.app-mergeDebugAndroidTestResources-2 /home/vignesh-d/Desktop/evl/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+com.microintel.evl.test.app-debugAndroidTest-3 /home/vignesh-d/Desktop/evl/app/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVL · English Vocabulary Learning for Android</title>
+<meta name="description" content="EVL is a native Android app for building English vocabulary: 180 lists, flashcards, quizzes, spaced repetition, reels, tests and more. Download the APK.">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#fff;--surface:#f0f1f4;--text:#111318;--muted:#667085;--line:#e3e6ec;--accent:#3b5bfd;--accent-soft:#e8ecff;--ok:#168a4f;--on-accent:#fff}
+:root[data-theme="dark"]{--bg:#000;--surface:#151515;--text:#f5f5f5;--muted:#9a9a9a;--line:#2a2a2a;--accent:#7b92ff;--accent-soft:#141a3d;--ok:#4cc98a;--on-accent:#0e1014}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--surface:#151515;--text:#f5f5f5;--muted:#9a9a9a;--line:#2a2a2a;--accent:#7b92ff;--accent-soft:#141a3d;--ok:#4cc98a;--on-accent:#0e1014}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:.2px}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px;color:var(--muted)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--text)}
+.tbtn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.hero{padding:72px 0 56px;display:grid;gap:40px;grid-template-columns:1.15fr .85fr;align-items:center}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-1.2px;font-weight:800}
+h1 span{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;margin:18px 0 28px;max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.meta{margin-top:14px;font-size:13px;color:var(--muted)}
+.hero-art{display:grid;place-items:center}
+.phone{width:230px;aspect-ratio:9/18;border-radius:34px;border:8px solid var(--text);background:var(--surface);display:grid;place-items:center;box-shadow:0 24px 60px rgba(59,91,253,.25)}
+.phone img{width:62%;border-radius:22px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.6px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:32px;max-width:600px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{background:var(--surface);border-radius:18px;padding:22px}
+.stat b{display:block;font-size:34px;letter-spacing:-1px;color:var(--accent)}
+.stat span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:14px;max-width:640px}
+ol.steps li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;background:var(--surface);border-radius:16px;padding:16px 20px}
+ol.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;display:grid;place-items:center}
+.note{margin-top:20px;font-size:14px;color:var(--muted);max-width:640px}
+details{background:var(--surface);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+.cta{text-align:center;background:var(--accent-soft);border-radius:26px;padding:48px 20px;border:none}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:44px}.hero-art{order:-1}.phone{width:170px}nav .links a.hide{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="favicon.png" alt="">EVL</a>
+  <div class="links"><a class="hide" href="#features">Features</a><a class="hide" href="#install">Install</a><a class="hide" href="#faq">FAQ</a>
+  <button class="tbtn" id="theme" aria-label="Toggle theme">Theme</button></div>
+</div></nav>
+
+<main class="wrap">
+<header class="hero">
+  <div>
+    <span class="pill">Android · Free · Works offline</span>
+    <h1>Build your English vocabulary, <span>one list a day.</span></h1>
+    <p class="lead">EVL is a native Android app with 180 word lists, smart spaced-repetition review and a game-like reward system, so words actually stick.</p>
+    <div class="btns">
+      <a class="btn primary" id="dl" href="EVL.apk" download>
+        <svg viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></svg>
+        Download APK</a>
+      <a class="btn" href="#features">See features</a>
+    </div>
+    <p class="meta">Android 8.0 (API 26) or newer · No account needed</p>
+  </div>
+  <div class="hero-art"><div class="phone"><img src="logo.png" alt="EVL app logo"></div></div>
+</header>
+
+<section id="about">
+  <h2>What is EVL?</h2>
+  <p class="sub">EVL (English Vocabulary Learning) is the native Android version of the EVL web app. Every feature is kept, and your data stays on your phone.</p>
+  <div class="stats">
+    <div class="stat"><b>180</b><span>lists of 20 words</span></div>
+    <div class="stat"><b>8,209</b><span>word dictionary</span></div>
+    <div class="stat"><b>4</b><span>study modes</span></div>
+    <div class="stat"><b>2</b><span>themes: White &amp; Black</span></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <p class="sub">Everything you need to learn, review and track your vocabulary.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">▤</div><h3>Flashcards, quiz &amp; spelling</h3><p>Study each list with flashcards, multiple-choice quiz, spelling practice or a mixed mode.</p></div>
+    <div class="card"><div class="ic">↻</div><h3>Leitner spaced repetition</h3><p>Words you struggle with come back sooner. Words you know move out further, so review stays efficient.</p></div>
+    <div class="card"><div class="ic">▶</div><h3>Reels</h3><p>Swipe through words in random or serial order, or open Reels from inside any list to scroll just that list.</p></div>
+    <div class="card"><div class="ic">⚡</div><h3>60-second challenge</h3><p>A fast Blitz round to test how many words you can get right against the clock.</p></div>
+    <div class="card"><div class="ic">✎</div><h3>Day-by-day vocabulary test</h3><p>Take a test for each day's words and see your result right away.</p></div>
+    <div class="card"><div class="ic">⎙</div><h3>Printable worksheets</h3><p>Export a worksheet PDF and a word-family sheet to practise on paper.</p></div>
+    <div class="card"><div class="ic">★</div><h3>XP, levels &amp; badges</h3><p>Earn XP, build streaks, use a streak freeze, open the daily chest and collect badges, with confetti and sounds.</p></div>
+    <div class="card"><div class="ic">▥</div><h3>Progress charts</h3><p>Track how many words you've learned and how consistent you are over time.</p></div>
+    <div class="card"><div class="ic">⇅</div><h3>JSON backup</h3><p>Export and import your progress. The format matches the web app, so backups are interchangeable.</p></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install in 4 steps</h2>
+  <p class="sub">EVL is distributed as an APK file, so you install it directly.</p>
+  <ol class="steps">
+    <li><div><b>Download the APK</b><br><span style="color:var(--muted)">Tap the <i>Download APK</i> button on this page.</span></div></li>
+    <li><div><b>Open the file</b><br><span style="color:var(--muted)">Open it from your notifications or the Downloads folder.</span></div></li>
+    <li><div><b>Allow installs from this source</b><br><span style="color:var(--muted)">If Android asks, turn on <i>Install unknown apps</i> for your browser or file manager.</span></div></li>
+    <li><div><b>Tap Install, then open EVL</b><br><span style="color:var(--muted)">Pick a list and start learning.</span></div></li>
+  </ol>
+  <p class="note">Installing an APK from outside the Play Store shows a standard Android warning. This is normal for any app installed this way.</p>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>Do I need internet?</summary><p>Word lists and the 8,209-word dictionary are bundled in the app. The internet is only used for extra examples and pronunciation audio, which are then cached.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. Progress is stored in a local database on your device.</p></details>
+  <details><summary>How do I move my progress to another phone or the web app?</summary><p>Use the JSON backup. Export it on one device and import it on another. The format is shared with the web app.</p></details>
+  <details><summary>Which Android versions are supported?</summary><p>Android 8.0 (API 26) and newer.</p></details>
+</section>
+
+<section class="cta">
+  <h2>Ready to learn your first list?</h2>
+  <p class="sub" style="margin:0 auto 24px">Download EVL and start today.</p>
+  <a class="btn primary" href="EVL.apk" download>Download APK</a>
+</section>
+</main>
+
+<footer><div class="wrap">EVL · English Vocabulary Learning · Built by Microintel</div></footer>
+
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('theme');
+  try{var t=localStorage.getItem('evl-theme');if(t)r.setAttribute('data-theme',t)}catch(e){}
+  b.onclick=function(){
+    var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    var n=dark?'light':'dark';r.setAttribute('data-theme',n);
+    try{localStorage.setItem('evl-theme',n)}catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
