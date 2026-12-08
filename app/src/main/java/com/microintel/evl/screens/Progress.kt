@@ -63,6 +63,7 @@ fun ProgressScreen(nav: NavController) {
     val testRev = TestStore.rev
     val testAnswers = remember(testRev) { TestStore.answers.filterKeys { Words.index.containsKey(it) }.values.toList() }
     val testScores = remember(testRev) { TestStore.sessions.take(10).reversed().map { if (it.n > 0) it.known * 100 / it.n else 0 } }
+    val unknownWords = remember(testRev) { Words.index.values.filter { TestStore.answers[it.id] == 0 }.map { it.word }.distinct() }
     var confirmReset by remember { mutableStateOf(false) }
 
     fun slug(n: String) = n.trim().replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
@@ -90,6 +91,38 @@ fun ProgressScreen(nav: NavController) {
             val bestDay = remember(rev) { Store.recentDays(365).maxOf { it.reviewed } }
             val bestTest = remember(testRev) { TestStore.sessions.maxOfOrNull { if (it.n > 0) it.known * 100 / it.n else 0 } }
             PeakCard(bestDay, bestTest, Rewards.best)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                EvlCard(Modifier.weight(1f), onClick = { nav.navigate("reels") }, pad = 14.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        ActionIco(Ic.reels)
+                        T("Reels", 16, bold = true)
+                        Muted("${Rewards.reelsToday()} today", 13)
+                    }
+                }
+                ChestCard(tile = true, modifier = Modifier.weight(1f))
+                EvlCard(Modifier.weight(1f), onClick = { nav.navigate("blitz") }, pad = 14.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        ActionIco(Ic.flame)
+                        T("60 sec", 16, bold = true)
+                        Muted("Best ${Rewards.best}", 13)
+                    }
+                }
+            }
+            XpCard()
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                StatCard("Mastered", "${t.mastered}", "mastered", Modifier.weight(1f))
+                StatCard("Learning", "${t.learning}", "learning", Modifier.weight(1f))
+                StatCard("Not started", "${t.new}", "new", Modifier.weight(1f))
+            }
+            EvlCard(Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        T("Mastery", 16, bold = true)
+                        Muted("${Math.round(t.mastered.toDouble() / maxOf(1, t.total) * 100)}%")
+                    }
+                    SegBar(t.mastered, t.learning, t.total, thick = true)
+                }
+            }
             OverallCard(listStats)
             val words = listStats.sumOf { it.second.total }
             val learnt = listStats.sumOf { it.second.learnt }
@@ -98,26 +131,24 @@ fun ProgressScreen(nav: NavController) {
             val done = listStats.count { it.second.learnt == it.second.total }
             val going = listStats.count { it.second.read > 0 && it.second.learnt < it.second.total }
             Breakdown("Lists", listOf(Part("Completed", done, C.good), Part("In progress", going, C.warn), Part("Not started", listStats.size - done - going, C.line)))
+            val (catKnown, catViewed, catTotal) = categoryTotals()
+            Breakdown("Categories", listOf(Part("Known", catKnown, C.good), Part("Viewed", catViewed, C.warn), Part("Not started", catTotal - catKnown - catViewed, C.line))) {
+                EvlButton("Open categories", { nav.navigate("categories") }, wide = true, icon = Ic.lists)
+            }
             val testKnown = testAnswers.count { it == 1 }
             Breakdown("Vocabulary test", listOf(Part("Known", testKnown, C.good), Part("Unknown", testAnswers.size - testKnown, C.warn), Part("Not tested", words - testAnswers.size, C.line))) {
                 if (testScores.isEmpty()) Muted("Take a test in Tools to see your scores here.", 13)
                 else ScoreChart(testScores)
+                UnknownWords(unknownWords)
             }
             ListsChart(listStats) { nav.navigate("list/$it") }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                listOf("Mastered" to "${t.mastered}", "Day streak" to "${Rewards.streak()}").forEach { (l, v) -> StatBox(l, v, Modifier.weight(1f)) }
+                listOf("Day streak" to "${Rewards.streak()}").forEach { (l, v) -> StatBox(l, v, Modifier.weight(1f)) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 listOf("Accuracy" to (if (acc == null) "–" else "$acc%"), "Lists done" to "$completed/${Words.lists.size}").forEach { (l, v) -> StatBox(l, v, Modifier.weight(1f)) }
             }
-            XpCard()
             BadgesShelf()
-            EvlCard(Modifier.fillMaxWidth()) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { T("Mastery", 16, bold = true); Muted("${t.mastered} mastered · ${t.learning} learning · ${t.new} new", 12) }
-                    SegBar(t.mastered, t.learning, t.total, thick = true)
-                }
-            }
             EvlCard(Modifier.fillMaxWidth()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     T("Last 14 days", 16, bold = true)

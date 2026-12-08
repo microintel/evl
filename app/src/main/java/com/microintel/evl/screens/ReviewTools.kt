@@ -73,6 +73,7 @@ fun ToolsScreen(nav: NavController) {
             card("test", Ic.quiz, "Vocabulary test", "How many words you know")
             card("blitz", Ic.flame, "60-second challenge", "Best: ${Rewards.best}")
             card("worksheet", Ic.worksheet, "Worksheet", "Download PDF")
+            card("categories", Ic.lists, "Categories", "Words by topic")
         }
     }
 }

@@ -38,7 +38,7 @@ private fun greeting(): String {
 }
 
 @Composable
-private fun StatCard(label: String, value: String, level: String?, modifier: Modifier = Modifier) {
+fun StatCard(label: String, value: String, level: String?, modifier: Modifier = Modifier) {
     EvlCard(modifier, pad = 14.dp) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (level != null) StatusDot(level)
@@ -136,41 +136,19 @@ fun HomeScreen(nav: NavController) {
         }
         Spacer(Modifier.height(10.dp))
 
-        // quick tiles
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            EvlCard(Modifier.weight(1f), onClick = { nav.navigate("reels") }, pad = 14.dp) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ActionIco(Ic.reels)
-                    T("Reels", 16, bold = true)
-                    Muted("${Rewards.reelsToday()} today", 13)
+        // categories shortcut with overall progress
+        val (known, viewed, total) = categoryTotals()
+        EvlCard(Modifier.fillMaxWidth(), onClick = { nav.navigate("categories") }) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    ActionIco(Ic.lists)
+                    Column(Modifier.weight(1f)) {
+                        T("Categories", 17, bold = true)
+                        Muted(if (total > 0) "$known known · $viewed viewed" else "Picture words by topic")
+                    }
+                    Bi(Ic.chevron, 20.dp, C.muted)
                 }
-            }
-            ChestCard(tile = true, modifier = Modifier.weight(1f))
-            EvlCard(Modifier.weight(1f), onClick = { nav.navigate("blitz") }, pad = 14.dp) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ActionIco(Ic.flame)
-                    T("60 sec", 16, bold = true)
-                    Muted("Best ${Rewards.best}", 13)
-                }
-            }
-        }
-        Spacer(Modifier.height(10.dp))
-        XpCard()
-        Spacer(Modifier.height(10.dp))
-
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatCard("Mastered", "${t.mastered}", "mastered", Modifier.weight(1f))
-            StatCard("Learning", "${t.learning}", "learning", Modifier.weight(1f))
-            StatCard("Not started", "${t.new}", "new", Modifier.weight(1f))
-        }
-        Spacer(Modifier.height(10.dp))
-        EvlCard(Modifier.fillMaxWidth()) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    T("Mastery", 16, bold = true)
-                    Muted("${Math.round(t.mastered.toDouble() / t.total * 100)}%")
-                }
-                SegBar(t.mastered, t.learning, t.total, thick = true)
+                if (total > 0) ProgressLine(known, viewed, total)
             }
         }
     }

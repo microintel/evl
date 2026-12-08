@@ -123,6 +123,7 @@ private val TABS = listOf(
 private fun activeTab(route: String): String = when {
     route.startsWith("study/review") || route == "review" || route == "worksheet" -> "tools"
     route.startsWith("test") || route == "blitz" -> "tools"
+    route.startsWith("cat") -> "tools"
     route.startsWith("reels") -> "reels"
     route.startsWith("list") || route.startsWith("study") -> "lists"
     else -> route
@@ -133,7 +134,7 @@ private fun AppShell() {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: "home"
-    val immersive = route.startsWith("study/") || route == "blitz" || route.startsWith("reelsplay") || route.startsWith("reelslist")
+    val immersive = route.startsWith("study/") || route == "blitz" || route.startsWith("reelsplay") || route.startsWith("reelslist") || route.startsWith("catreels") || route.startsWith("catquiz")
     val tab = activeTab(route)
 
     // warn once if the database cannot be written
@@ -168,6 +169,12 @@ private fun AppShell() {
                     composable("test") { TestHomeScreen(nav) }
                     composable("test/run/{day}", listOf(navArgument("day") { type = NavType.IntType })) { TestRunScreen(nav, it.arguments!!.getInt("day")) }
                     composable("worksheet") { WorksheetScreen(nav) }
+                    composable("categories") { CategoriesScreen(nav) }
+                    composable("catquiz?location={location}") { CategoryQuizScreen(nav, it.arguments?.getString("location").orEmpty()) }
+                    composable("catreels?location={location}") { CategoryReelsScreen(nav, it.arguments?.getString("location").orEmpty()) }
+                    composable("category/{location}?name={name}") {
+                        CategoryScreen(nav, it.arguments?.getString("location").orEmpty(), it.arguments?.getString("name").orEmpty())
+                    }
                     composable("blitz") { BlitzScreen(nav) }
                     composable("reels") { ReelsSetupScreen(nav) }
                     composable(

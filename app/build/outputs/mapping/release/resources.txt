@@ -1,6 +1,27 @@
 Marking id:wrapped_composition_tag:2131034200 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_download:2130968595 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_x_lg:2130968626 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_copy:2130968593 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:view_tree_lifecycle_owner:2131034196 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:view_tree_view_model_store_owner:2131034199 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_exclamation_circle:2130968596 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_check_lg:2130968589 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_chevron_left:2130968590 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_inbox:2130968604 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:consume_window_insets_tag:2131034155 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:default_popup_window_title:2131296268 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:compose_view_saveable_id_tag:2131034154 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_fire:2130968598 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_play_circle:2130968608 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:logo:2130968633 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:tag_window_insets_animation_callback:2131034191 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:tag_on_apply_window_listener:2131034183 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:m3c_bottom_sheet_collapse_description:2131296272 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:m3c_bottom_sheet_dismiss_description:2131296273 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:m3c_bottom_sheet_expand_description:2131296275 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_search:2130968613 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_volume_up:2130968624 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_chevron_right:2130968591 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_stars:2130968618 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_check_circle_fill:2130968588 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_award_fill:2130968579 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -9,43 +30,27 @@ Marking drawable:bi_snow:2130968616 reachable: referenced from /home/vignesh-d/D
 Marking drawable:bi_lock_fill:2130968606 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_bullseye:2130968585 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_gift_fill:2130968599 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_fire:2130968598 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_arrow_up_circle_fill:2130968578 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_patch_check_fill:2130968607 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_trophy_fill:2130968621 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_rocket:2130968612 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_clover:2130968592 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_volume_mute:2130968623 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_inbox:2130968604 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_exclamation_circle:2130968596 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_chevron_right:2130968591 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:default_popup_window_title:2131296268 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:compose_view_saveable_id_tag:2131034154 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:view_tree_lifecycle_owner:2131034196 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:view_tree_view_model_store_owner:2131034199 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_download:2130968595 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:tag_window_insets_animation_callback:2131034191 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:tag_on_apply_window_listener:2131034183 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:m3c_bottom_sheet_collapse_description:2131296272 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:m3c_bottom_sheet_dismiss_description:2131296273 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:m3c_bottom_sheet_expand_description:2131296275 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_search:2130968613 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_diagram_3:2130968594 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:logo:2130968633 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_unhandled_key_listeners:2131034190 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking style:DialogWindowTheme:2131361792 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:androidx_compose_ui_view_composition_context:2131034150 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:hide_in_inspector_tag:2131034161 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_arrow_repeat:2130968577 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_question_circle:2130968611 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_file_earmark_text:2130968597 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_grid:2130968600 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:view_tree_saved_state_registry_owner:2131034198 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_unhandled_key_event_manager:2131034189 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:m3c_bottom_sheet_pane_title:2131296276 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:close_sheet:2131296266 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:consume_window_insets_tag:2131034155 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_chevron_left:2130968590 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_wifi_off:2130968625 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_house:2130968602 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_house_fill:2130968603 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_grid:2130968600 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_grid_fill:2130968601 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_play_circle:2130968608 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_play_circle_fill:2130968609 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_briefcase:2130968583 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_briefcase_fill:2130968584 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -58,19 +63,15 @@ Marking string:tab:2131296339 reachable: referenced from /home/vignesh-d/Desktop
 Marking string:switch_role:2131296338 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_card_text:2130968586 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:m3c_dialog:2131296308 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_shuffle:2130968615 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_question_circle:2130968611 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_keyboard:2130968605 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_check_lg:2130968589 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_play_fill:2130968610 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking style:DialogWindowTheme:2131361792 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_copy:2130968593 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking style:EdgeToEdgeFloatingDialogWindowTheme:2131361794 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_shuffle:2130968615 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_keyboard:2130968605 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_play_fill:2130968610 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:inspection_slot_table_set:2131034165 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking drawable:bi_file_earmark_text:2130968597 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:view_tree_on_back_pressed_dispatcher_owner:2131034197 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_volume_mute:2130968623 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking drawable:bi_diagram_3:2130968594 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:androidx_startup:2131296256 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:view_tree_saved_state_registry_owner:2131034198 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking drawable:bi_share:2130968614 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:hide_graphics_layer_in_inspector_tag:2131034159 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:report_drawn:2131034176 reachable: referenced from /home/vignesh-d/Desktop/evl/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -243,7 +244,7 @@ Marking string:m3c_bottom_sheet_drag_handle_description:2131296274 reachable: re
 @drawable/bi_upload : reachable=false
 @drawable/bi_volume_mute : reachable=true
 @drawable/bi_volume_up : reachable=true
-@drawable/bi_wifi_off : reachable=false
+@drawable/bi_wifi_off : reachable=true
 @drawable/bi_x_lg : reachable=true
 @drawable/ic_call_answer : reachable=false
 @drawable/ic_call_answer_low : reachable=false
@@ -554,6 +555,7 @@ The root reachable resources are:
  drawable:bi_trophy_fill:2130968621
  drawable:bi_volume_mute:2130968623
  drawable:bi_volume_up:2130968624
+ drawable:bi_wifi_off:2130968625
  drawable:bi_x_lg:2130968626
  drawable:logo:2130968633
  id:accessibility_action_clickable_span:2131034112
@@ -674,7 +676,6 @@ Unused resources are:
  drawable:bi_tools:2130968619
  drawable:bi_trash:2130968620
  drawable:bi_upload:2130968622
- drawable:bi_wifi_off:2130968625
  drawable:ic_call_answer:2130968627
  drawable:ic_call_answer_low:2130968628
  drawable:ic_call_answer_video:2130968629
