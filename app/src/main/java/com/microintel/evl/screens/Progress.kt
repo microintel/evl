@@ -3,6 +3,8 @@ package com.microintel.evl.screens
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,11 +26,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.microintel.evl.data.ListStats
 import com.microintel.evl.data.Rewards
 import com.microintel.evl.data.Store
 import com.microintel.evl.data.Words
@@ -53,7 +57,12 @@ fun ProgressScreen(nav: NavController) {
     val maxBox = remember(boxes) { maxOf(1, boxes.max()) }
     val hard = remember(rev) { Store.hardest(10) }
     val completed = remember(rev) { Words.lists.count { Store.listStats(it).learnt == it.words.size } }
+    val listStats = remember(rev) { Words.lists.map { it.id to Store.listStats(it) } }
     var name by remember { mutableStateOf(s.name) }
+    TestStore.load()
+    val testRev = TestStore.rev
+    val testAnswers = remember(testRev) { TestStore.answers.filterKeys { Words.index.containsKey(it) }.values.toList() }
+    val testScores = remember(testRev) { TestStore.sessions.take(10).reversed().map { if (it.n > 0) it.known * 100 / it.n else 0 } }
     var confirmReset by remember { mutableStateOf(false) }
 
     fun slug(n: String) = n.trim().replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
@@ -77,6 +86,24 @@ fun ProgressScreen(nav: NavController) {
     Page {
         PageHead("Progress")
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // peak: open on the best moments
+            val bestDay = remember(rev) { Store.recentDays(365).maxOf { it.reviewed } }
+            val bestTest = remember(testRev) { TestStore.sessions.maxOfOrNull { if (it.n > 0) it.known * 100 / it.n else 0 } }
+            PeakCard(bestDay, bestTest, Rewards.best)
+            OverallCard(listStats)
+            val words = listStats.sumOf { it.second.total }
+            val learnt = listStats.sumOf { it.second.learnt }
+            val opened = listStats.sumOf { it.second.read }
+            Breakdown("Words", listOf(Part("Known", learnt, C.good), Part("Unknown", opened - learnt, C.warn), Part("Not started", words - opened, C.line)))
+            val done = listStats.count { it.second.learnt == it.second.total }
+            val going = listStats.count { it.second.read > 0 && it.second.learnt < it.second.total }
+            Breakdown("Lists", listOf(Part("Completed", done, C.good), Part("In progress", going, C.warn), Part("Not started", listStats.size - done - going, C.line)))
+            val testKnown = testAnswers.count { it == 1 }
+            Breakdown("Vocabulary test", listOf(Part("Known", testKnown, C.good), Part("Unknown", testAnswers.size - testKnown, C.warn), Part("Not tested", words - testAnswers.size, C.line))) {
+                if (testScores.isEmpty()) Muted("Take a test in Tools to see your scores here.", 13)
+                else ScoreChart(testScores)
+            }
+            ListsChart(listStats) { nav.navigate("list/$it") }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 listOf("Mastered" to "${t.mastered}", "Day streak" to "${Rewards.streak()}").forEach { (l, v) -> StatBox(l, v, Modifier.weight(1f)) }
             }
@@ -126,7 +153,18 @@ fun ProgressScreen(nav: NavController) {
             if (hard.isNotEmpty()) EvlCard(Modifier.fillMaxWidth()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     T("Trickiest words", 16, bold = true)
-                    ChipWrap { hard.forEach { r -> Chip("${r.word} · ${r.wrong}✗", onClick = { nav.navigate("list/${r.list}") }) } }
+                    ChipWrap { hard.forEach { r -> Chip("${r.word} · ${r.wrong}", onClick = { nav.navigate("list/${r.list}") }, iconEnd = Ic.x) } }
+                }
+            }
+            // end: close on what went well and one easy next step
+            val next = remember(rev) { Store.nextList() }
+            val today = remember(rev) { Store.today().reviewed }
+            EvlCard(Modifier.fillMaxWidth(), bg = C.goodSoft) {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Bi(Ic.checkCircle, 34.dp, C.good)
+                    T(if (today > 0) "Nice work today" else "Ready when you are", 18, bold = true)
+                    Muted(if (today > 0) "You practised $today ${if (today == 1) "answer" else "answers"} today." else "A few words is a good start.", 14, align = TextAlign.Center)
+                    if (next != null) EvlButton("Continue List ${next.id}", { nav.navigate("list/${next.id}") }, kind = BtnKind.Primary, wide = true, icon = Ic.play)
                 }
             }
             T("Settings", 20, bold = true, modifier = Modifier.padding(top = 6.dp))
@@ -170,6 +208,114 @@ fun ProgressScreen(nav: NavController) {
         confirmButton = { TextButton(onClick = { confirmReset = false; Store.resetAll(); Toasts.show("Reset", "success") }) { T("Erase", 16, bold = true, color = C.bad) } },
         dismissButton = { TextButton(onClick = { confirmReset = false }) { T("Cancel", 16, color = C.muted) } }
     )
+}
+
+/** Ring chart: share of all words learnt (answered right at least once). */
+@Composable
+private fun OverallCard(lists: List<Pair<Int, ListStats>>) {
+    val total = lists.sumOf { it.second.total }
+    val learnt = lists.sumOf { it.second.learnt }
+    val pct = if (total > 0) learnt * 100 / total else 0
+    EvlCard(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+            Box(contentAlignment = Alignment.Center) {
+                Ring(if (total > 0) learnt.toFloat() / total else 0f, track = C.surface2, fill = C.good)
+                T(if (pct == 0 && learnt > 0) "<1%" else "$pct%", 22, bold = true)
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                T("Overall completed", 16, bold = true)
+                Muted("$learnt of $total words learnt", 14)
+                Muted("${total - learnt} to go", 14)
+            }
+        }
+    }
+}
+
+/** The high points so far, shown first. */
+@Composable
+private fun PeakCard(bestDay: Int, bestTest: Int?, bestBlitz: Int) {
+    val peaks = listOfNotNull(
+        if (bestDay > 0) "Most answers in a day" to "$bestDay" else null,
+        bestTest?.let { "Best test score" to "$it%" },
+        if (bestBlitz > 0) "Best Blitz score" to "$bestBlitz" else null
+    )
+    EvlCard(Modifier.fillMaxWidth(), bg = C.accentSoft) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Bi(biRes("trophy"), 28.dp, C.warn)
+                T("Your best moments", 18, bold = true)
+            }
+            if (peaks.isEmpty()) Muted("Answer your first word to set a record.", 14)
+            else peaks.forEach { (label, value) ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Muted(label, 14, Modifier.weight(1f))
+                    T(value, 24, bold = true)
+                }
+            }
+        }
+    }
+}
+
+private class Part(val label: String, val count: Int, val color: Color)
+
+/** A stacked bar with a counted legend; all parts add up to the total. */
+@Composable
+private fun Breakdown(title: String, parts: List<Part>, extra: @Composable () -> Unit = {}) {
+    val total = maxOf(1, parts.sumOf { it.count })
+    EvlCard(Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            T(title, 16, bold = true)
+            // the last part is the empty track of the bar
+            BarBase(parts.dropLast(1).map { it.count.toFloat() / total to it.color }, true)
+            parts.forEach {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.width(10.dp).height(10.dp).background(it.color, RoundedCornerShape(99.dp)))
+                    Muted(it.label, 14, Modifier.weight(1f).padding(start = 8.dp))
+                    T("${it.count}", 14, bold = true)
+                }
+            }
+            extra()
+        }
+    }
+}
+
+/** Scores of the latest tests, oldest on the left. */
+@Composable
+private fun ScoreChart(scores: List<Int>) {
+    Muted("Recent test scores", 13)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        scores.forEach { pct ->
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.fillMaxWidth().height(70.dp).clip(RoundedCornerShape(6.dp)).background(C.surface2), contentAlignment = Alignment.BottomCenter) {
+                    Box(Modifier.fillMaxWidth().fillMaxHeight(pct / 100f).background(C.accent))
+                }
+                T("$pct%", 9, color = C.muted, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** One column per list, filled by the share of its words learnt. Tap a column to open that list. */
+@Composable
+private fun ListsChart(lists: List<Pair<Int, ListStats>>, onOpen: (Int) -> Unit) {
+    EvlCard(Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            T("Progress by list", 16, bold = true)
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(lists, key = { it.first }) { (id, st) ->
+                    val share = if (st.total > 0) st.learnt.toFloat() / st.total else 0f
+                    Column(Modifier.width(32.dp).tap { onOpen(id) }, horizontalAlignment = Alignment.CenterHorizontally) {
+                        T("${(share * 100).toInt()}%", 10, color = C.muted)
+                        Box(Modifier.width(20.dp).height(100.dp).clip(RoundedCornerShape(6.dp)).background(C.surface2), contentAlignment = Alignment.BottomCenter) {
+                            Box(Modifier.fillMaxWidth().fillMaxHeight(share).background(C.good))
+                        }
+                        T("$id", 11, color = C.muted)
+                    }
+                }
+            }
+            Muted("List number below each bar. Swipe to see all.", 12)
+        }
+    }
 }
 
 @Composable

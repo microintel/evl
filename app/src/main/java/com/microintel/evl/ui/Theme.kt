@@ -19,13 +19,13 @@ class EvlColors(
 )
 
 val LightColors = EvlColors(
-    false, Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0xFFF0F1F4), Color(0xFF111318), Color(0xFF667085), Color(0xFFE3E6EC),
+    false, Color(0xFFFFFFFF), Color(0xFFF4F5F7), Color(0xFFE7E9EE), Color(0xFF111318), Color(0xFF667085), Color(0xFFE3E6EC),
     Color(0xFF3B5BFD), Color(0xFFFFFFFF), Color(0xFFE8ECFF),
     Color(0xFF168A4F), Color(0xFFDCF4E6), Color(0xFFC47A00), Color(0xFFFFF0CF), Color(0xFFD03B3B), Color(0xFFFDE3E3)
 )
 
 val DarkColors = EvlColors(
-    true, Color(0xFF000000), Color(0xFF000000), Color(0xFF151515), Color(0xFFF5F5F5), Color(0xFF9A9A9A), Color(0xFF2A2A2A),
+    true, Color(0xFF000000), Color(0xFF101010), Color(0xFF1E1E1E), Color(0xFFF5F5F5), Color(0xFF9A9A9A), Color(0xFF2A2A2A),
     Color(0xFF7B92FF), Color(0xFF0E1014), Color(0xFF141A3D),
     Color(0xFF4CC98A), Color(0xFF0C2316), Color(0xFFF0B244), Color(0xFF2A210A), Color(0xFFFF7B7B), Color(0xFF2C1212)
 )

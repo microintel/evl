@@ -124,8 +124,8 @@ fun TestHomeScreen(nav: NavController) {
                     chunk.forEachIndexed { c, s ->
                         val day = row * 6 + c + 1
                         val full = s.a == s.n
-                        val bg = if (full) (if (s.k == s.n) C.goodSoft else C.accentSoft) else androidx.compose.ui.graphics.Color.Transparent
-                        val bd = if (full) androidx.compose.ui.graphics.Color.Transparent else if (s.a > 0) C.accent else C.line
+                        val bg = if (full) (if (s.k == s.n) C.goodSoft else C.accentSoft) else C.surface
+                        val bd = if (full) androidx.compose.ui.graphics.Color.Transparent else if (s.a > 0) C.accent else androidx.compose.ui.graphics.Color.Transparent
                         val shape = RoundedCornerShape(12.dp)
                         Column(
                             Modifier.weight(1f).clip(shape).background(bg).border(1.dp, bd, shape).tap { nav.navigate("test/run/$day") }.padding(top = 9.dp, bottom = 6.dp),
@@ -209,7 +209,7 @@ fun TestRunScreen(nav: NavController, dayArg: Int) {
                     if (day < days) EvlButton("Day ${day + 1}", { nav.navigate("test/run/${day + 1}") { popUpTo("test") } }, kind = BtnKind.Primary)
                     EvlButton("Done", { nav.popBackStack() })
                 }
-                EvlButton("‹ Back", { go(i - 1) }, kind = BtnKind.Ghost)
+                EvlButton("Back", { go(i - 1) }, kind = BtnKind.Ghost, icon = Ic.back)
             }
         } else {
             val w = Words.index[pick[i]]!!
@@ -230,8 +230,8 @@ fun TestRunScreen(nav: NavController, dayArg: Int) {
                     EvlButton("I know it", { answer(true) }, Modifier.weight(1f), kind = BtnKind.Primary, selected = cur == 1)
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    EvlButton("‹ Back", { go(i - 1) }, kind = BtnKind.Ghost, enabled = i > 0)
-                    EvlButton((if (cur == null) "Skip" else "Next") + " ›", { go(i + 1) }, kind = BtnKind.Ghost)
+                    EvlButton("Back", { go(i - 1) }, kind = BtnKind.Ghost, enabled = i > 0, icon = Ic.back)
+                    EvlButton(if (cur == null) "Skip" else "Next", { go(i + 1) }, kind = BtnKind.Ghost, iconEnd = Ic.chevron)
                 }
             }
         }

@@ -36,6 +36,7 @@ object Fx {
     var chestOpen by mutableStateOf(false)
     var chestResult by mutableStateOf<String?>(null)
     var studying by mutableStateOf(false)          // hides the bottom tabs, like body.studying
+    var popupsLow by mutableStateOf(false)         // study cards: show popups at the bottom, clear of the question
 }
 
 /**

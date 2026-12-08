@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -179,7 +180,7 @@ fun ReelsPlayScreen(nav: NavController, pdArg: Int, fromArg: Int, toArg: Int, se
         }
 
         LaunchedEffect(pager) {
-            snapshotFlow { pager.currentPage }.collect { i ->
+            snapshotFlow { pager.settledPage }.collect { i ->   // after the swipe ends, not in the middle of it
                 if (i >= queue.size) { if (serial && listId < 0) ReelsPrefs.save(clearSerial = true); Speech.stop(); return@collect }
                 val seen = Rewards.reelSeen(queue[i].w.id)
                 today = seen.first
@@ -191,7 +192,11 @@ fun ReelsPlayScreen(nav: NavController, pdArg: Int, fromArg: Int, toArg: Int, se
         }
 
         Box(Modifier.fillMaxSize().background(Color.Black)) {
-            VerticalPager(pager, Modifier.fillMaxSize()) { i ->
+            VerticalPager(
+                pager, Modifier.fillMaxSize(),
+                beyondViewportPageCount = 1,   // next reel is ready before you swipe
+                flingBehavior = PagerDefaults.flingBehavior(pager, snapPositionalThreshold = 0.15f)   // a short swipe is enough
+            ) { i ->
                 if (i >= queue.size) EndReel(serial, queue.size, onAgain = { restart++ }, onDone = { nav.popBackStack() })
                 else ReelPage(queue[i], PALETTE[i % PALETTE.size], showHint = i == startAt && pager.currentPage == startAt, label = if (listId >= 0) "List ${queue[i].day}" else "Day ${queue[i].day}")
             }

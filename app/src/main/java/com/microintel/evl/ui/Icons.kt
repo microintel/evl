@@ -45,6 +45,7 @@ object Ic {
     val inbox = R.drawable.bi_inbox
     val family = R.drawable.bi_diagram_3
     val share = R.drawable.bi_share
+    val stars = R.drawable.bi_stars
     val open = R.drawable.bi_box_arrow_up_right
     val wifiOff = R.drawable.bi_wifi_off
     val trash = R.drawable.bi_trash

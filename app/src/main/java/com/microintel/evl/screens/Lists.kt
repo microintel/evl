@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -87,7 +88,7 @@ fun EvlInput(
 ) {
     val shape = RoundedCornerShape(14.dp)
     Row(
-        modifier.fillMaxWidth().height(50.dp).clip(shape).background(C.surface).border(1.dp, C.line, shape).padding(horizontal = 16.dp),
+        modifier.fillMaxWidth().height(50.dp).clip(shape).background(C.surface2).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (leading != null) { Bi(leading, 20.dp, C.muted); Spacer(Modifier.width(10.dp)) }
@@ -110,7 +111,7 @@ fun EvlInput(
 private fun HitItem(h: HitRow, nav: NavController) {
     val shape = STACK_SHAPES[h.pos]
     Row(
-        Modifier.fillMaxWidth().clip(shape).background(C.surface).border(1.dp, C.line, shape)
+        Modifier.fillMaxWidth().padding(bottom = 2.dp).clip(shape).background(C.surface)
             .tap { nav.navigate("list/${h.list}") }.padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -125,7 +126,7 @@ private fun HitItem(h: HitRow, nav: NavController) {
 @Composable
 private fun ListCard(l: WordList, s: ListStats, nav: NavController, ctx: Context) {
     val complete = s.learnt == s.total
-    EvlCard(Modifier.fillMaxWidth(), onClick = { nav.navigate("list/${l.id}") }, bg = if (complete) C.goodSoft else C.surface, border = if (complete) C.good else C.line, pad = 14.dp) {
+    EvlCard(Modifier.fillMaxWidth(), onClick = { nav.navigate("list/${l.id}") }, bg = if (complete) C.goodSoft else C.surface, border = Color.Transparent, pad = 14.dp) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

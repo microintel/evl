@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -193,7 +194,7 @@ fun BlitzScreen(nav: NavController) {
                         Row(
                             Modifier.fillMaxWidth().height(58.dp).reportCenter { anchors[i] = it }.clip(shape)
                                 .background(if (right) C.goodSoft else if (wrong) C.badSoft else C.surface)
-                                .border(1.5.dp, if (right) C.good else if (wrong) C.bad else C.line, shape)
+                                .border(1.5.dp, if (right) C.good else if (wrong) C.bad else Color.Transparent, shape)
                                 .tap { pick(i) }.padding(horizontal = 18.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) { T(o.word, 18, weight = FontWeight.SemiBold, color = if (right) C.good else if (wrong) C.bad else C.text) }

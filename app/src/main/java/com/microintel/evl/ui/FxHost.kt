@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -78,8 +80,11 @@ private fun BannerLayer() {
     val b = Fx.banners.firstOrNull() ?: return
     key(b) {
         LaunchedEffect(b) { delay(b.ms); Fx.banners.remove(b) }
-        Box(Modifier.fillMaxSize().statusBarsPadding().padding(top = 14.dp), contentAlignment = Alignment.TopCenter) {
-            AnimatedVisibility(visible = true, enter = slideInVertically(tween(300)) { -it * 2 } + fadeIn(tween(200))) {
+        val low = Fx.popupsLow
+        val place = if (low) Modifier.fillMaxSize().navigationBarsPadding().imePadding().padding(bottom = 168.dp)
+        else Modifier.fillMaxSize().statusBarsPadding().padding(top = 14.dp)
+        Box(place, contentAlignment = if (low) Alignment.BottomCenter else Alignment.TopCenter) {
+            AnimatedVisibility(visible = true, enter = slideInVertically(tween(300)) { if (low) it * 2 else -it * 2 } + fadeIn(tween(200))) {
                 BannerCard(b)
             }
         }
@@ -129,7 +134,10 @@ private fun ComboPills() {
     val combo = Fx.combo
     val scale = remember { Animatable(1f) }
     LaunchedEffect(Fx.comboPop) { if (Fx.comboPop > 0) { scale.snapTo(1.45f); scale.animateTo(1f, tween(260)) } }
-    Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 56.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    val low = Fx.popupsLow
+    val place = if (low) Modifier.fillMaxSize().navigationBarsPadding().imePadding().padding(bottom = 80.dp)
+    else Modifier.fillMaxSize().statusBarsPadding().padding(top = 56.dp)
+    Column(place, verticalArrangement = if (low) Arrangement.Bottom else Arrangement.Top, horizontalAlignment = Alignment.CenterHorizontally) {
         if (combo >= 3) {
             Row(
                 Modifier.scale(scale.value).clip(RoundedCornerShape(99.dp)).background(Color(0xFFFF7A00)).padding(horizontal = 16.dp, vertical = 6.dp),

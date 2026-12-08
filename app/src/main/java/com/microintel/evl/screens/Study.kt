@@ -110,8 +110,9 @@ fun StudyScreen(nav: NavController, list: String, mode: String) {
 
     DisposableEffect(Unit) {
         Fx.studying = true
+        Fx.popupsLow = true
         Rewards.beginSession()
-        onDispose { Rewards.endSession(); Fx.studying = false; Speech.stop() }
+        onDispose { Rewards.endSession(); Fx.studying = false; Fx.popupsLow = false; Speech.stop() }
     }
     LaunchedEffect(Fx.shakeTick) {
         if (Fx.shakeTick > 0) for (x in listOf(-12f, 12f, -9f, 9f, -4f, 0f)) shake.animateTo(x, tween(70))
@@ -186,12 +187,12 @@ private fun FlashCard(s: Session, cur: Cur) {
                     T(w.word, 44, bold = true, align = TextAlign.Center, letterSpacing = -1f)
                     if (!cur.def?.phonetic.isNullOrEmpty()) Muted(cur.def!!.phonetic, 17)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 6.dp)) {
-                        IconBtn(Ic.volume, { Speech.speak(w.word, true) }, size = 56.dp, iconSize = 26.dp, tint = C.accent, bg = if (C.dark) Color.Black else C.surface2, bordered = C.dark)
-                        FamilyButton(w.word, 56.dp, 26.dp, C.accent, if (C.dark) Color.Black else C.surface2, C.dark)
+                        IconBtn(Ic.volume, { Speech.speak(w.word, true) }, size = 56.dp, iconSize = 26.dp, tint = C.accent, bg = C.surface2)
+                        FamilyButton(w.word, 56.dp, 26.dp, C.accent, C.surface2)
                     }
                     if (revealed) {
                         Spacer(Modifier.height(6.dp))
-                        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).border(1.dp, C.line, RoundedCornerShape(18.dp)).padding(16.dp)) { DefBlock(cur.def, 2, w.word) }
+                        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(C.bg).padding(16.dp)) { DefBlock(cur.def, 2, w.word) }
                     }
                 }
             }
@@ -209,7 +210,9 @@ private fun FlashCard(s: Session, cur: Cur) {
 @Composable
 private fun QuizCard(s: Session, cur: Cur) {
     val w = cur.word
-    val d = cur.def!!.defs[0]
+    val defs = cur.def!!.defs
+    var meaning by remember { mutableIntStateOf(0) }     // which meaning of the same word is shown
+    val d = defs[meaning]
     val options = remember { (listOf(w) + (Words.list(w.list)!!.words.filter { it.id != w.id }.shuffled().take(3))).shuffled() }
     var picked by remember { mutableStateOf(-1) }
     val anchors = remember { arrayOfNulls<Offset>(4) }
@@ -229,6 +232,8 @@ private fun QuizCard(s: Session, cur: Cur) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (d.pos.isNotEmpty()) Pos(d.pos)
                     T(maskWord(d.def, w.word), 19)
+                    if (d.example.isNotEmpty()) T("“${maskWord(d.example, w.word)}”", 15, color = C.muted, italic = true)
+                    if (defs.size > 1) EvlButton("Another meaning (${meaning + 1}/${defs.size})", { meaning = (meaning + 1) % defs.size }, wide = true, icon = Ic.review)
                 }
             }
             options.forEachIndexed { i, o ->
@@ -238,7 +243,7 @@ private fun QuizCard(s: Session, cur: Cur) {
                 Row(
                     Modifier.fillMaxWidth().height(58.dp).reportCenter { anchors[i] = it }.clip(shape)
                         .background(if (right) C.goodSoft else if (wrong) C.badSoft else C.surface)
-                        .border(1.5.dp, if (right) C.good else if (wrong) C.bad else C.line, shape)
+                        .border(1.5.dp, if (right) C.good else if (wrong) C.bad else Color.Transparent, shape)
                         .tap { pick(i) }.padding(horizontal = 18.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) { T(o.word, 18, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = if (right) C.good else if (wrong) C.bad else C.text) }
@@ -278,7 +283,7 @@ private fun SpellCard(s: Session, cur: Cur) {
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            IconBtn(Ic.volume, { Speech.speak(w.word, true) }, size = 88.dp, iconSize = 38.dp, tint = C.accent, bg = if (C.dark) Color.Black else C.accentSoft, bordered = C.dark)
+            IconBtn(Ic.volume, { Speech.speak(w.word, true) }, size = 88.dp, iconSize = 38.dp, tint = C.accent, bg = C.accentSoft)
             Muted("${w.word.length} letters", 15)
             if (d != null) EvlCard(Modifier.fillMaxWidth()) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

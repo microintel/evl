@@ -71,10 +71,10 @@ fun HomeScreen(nav: NavController) {
 
         // hero: today's ring + streak
         val heroShape = RoundedCornerShape(24.dp)
-        val heroBg = if (C.dark) Color.Black else C.accent
+        val heroBg = if (C.dark) C.surface else C.accent
         val heroFg = if (C.dark) C.text else C.accentInk
         Row(
-            Modifier.fillMaxWidth().clip(heroShape).background(heroBg).then(if (C.dark) Modifier.border(1.dp, C.line, heroShape) else Modifier).padding(24.dp),
+            Modifier.fillMaxWidth().clip(heroShape).background(heroBg).padding(24.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
@@ -90,8 +90,8 @@ fun HomeScreen(nav: NavController) {
                 T(if (day.reviewed >= goal) "Goal reached" else "${goal - day.reviewed} to go", 24, bold = true, color = heroFg)
                 val chipShape = RoundedCornerShape(99.dp)
                 Row(
-                    Modifier.clip(chipShape).background(if (C.dark) Color.Black else Color.Black.copy(alpha = 0.18f))
-                        .then(if (C.dark) Modifier.border(1.dp, C.line, chipShape) else Modifier).padding(horizontal = 12.dp, vertical = 5.dp),
+                    Modifier.clip(chipShape).background(if (C.dark) C.surface2 else Color.Black.copy(alpha = 0.18f))
+                        .padding(horizontal = 12.dp, vertical = 5.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Bi(Ic.flame, 18.dp, if (streak > 0) Color(0xFFFF7A00) else heroFg)

@@ -58,7 +58,7 @@ fun ToolsScreen(nav: NavController) {
     val rev = Store.rev
     val due = remember(rev) { Store.dueIds().size }
     @Composable fun card(route: String, ic: Int, title: String, sub: String, hot: Boolean = false) {
-        EvlCard(Modifier.fillMaxWidth(), onClick = { nav.navigate(route) }, border = if (hot) C.warn else C.line) {
+        EvlCard(Modifier.fillMaxWidth(), onClick = { nav.navigate(route) }, border = if (hot) C.warn else androidx.compose.ui.graphics.Color.Transparent) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 ActionIco(ic, hot)
                 Column(Modifier.weight(1f)) { T(title, 17, bold = true); Muted(sub) }

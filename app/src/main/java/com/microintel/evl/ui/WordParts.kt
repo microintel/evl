@@ -175,7 +175,7 @@ private fun FamChips(words: List<String>, known: Set<String>, opp: Boolean, onTa
             val shape = RoundedCornerShape(99.dp)
             val ok = known.contains(w)
             Box(
-                Modifier.height(36.dp).clip(shape).background(if (opp) C.badSoft else if (C.dark) Color.Black else C.surface).border(1.dp, if (opp) C.bad else C.line, shape)
+                Modifier.height(36.dp).clip(shape).background(if (opp) C.badSoft else C.surface2)
                     .then(if (ok) Modifier.clickable { onTap(w) } else Modifier).padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center
             ) { T(w, 14, color = if (opp) C.bad else if (ok) C.accent else C.text, weight = FontWeight.SemiBold) }

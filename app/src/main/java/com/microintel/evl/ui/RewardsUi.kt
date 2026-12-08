@@ -49,7 +49,7 @@ fun XpCard(modifier: Modifier = Modifier) {
 /** Small XP pill shown in the study header. */
 @Composable
 fun XpChip() {
-    Box(Modifier.clip(RoundedCornerShape(99.dp)).background(if (C.dark) Color.Black else C.accentSoft).border(1.dp, if (C.dark) C.line else Color.Transparent, RoundedCornerShape(99.dp)).padding(horizontal = 10.dp, vertical = 4.dp)) {
+    Box(Modifier.clip(RoundedCornerShape(99.dp)).background(C.accentSoft).padding(horizontal = 10.dp, vertical = 4.dp)) {
         T("${Rewards.xp} XP", 12, bold = true, color = C.accent)
     }
 }
@@ -64,8 +64,8 @@ fun BadgesShelf() {
                     val on = Rewards.badges.containsKey(b.id)
                     val shape = RoundedCornerShape(14.dp)
                     Column(
-                        Modifier.weight(1f).alpha(if (on) 1f else 0.45f).clip(shape).background(if (on) C.accentSoft else Color.Transparent)
-                            .border(1.dp, if (on) C.accent else C.line, shape).padding(horizontal = 6.dp, vertical = 14.dp),
+                        Modifier.weight(1f).alpha(if (on) 1f else 0.45f).clip(shape).background(if (on) C.accentSoft else C.surface2)
+                            .border(1.dp, if (on) C.accent else Color.Transparent, shape).padding(horizontal = 6.dp, vertical = 14.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Bi(biRes(b.icon), 30.dp, if (on) (if (b.icon == "fire") Color(0xFFFF7A00) else C.accent) else C.muted)
@@ -100,7 +100,7 @@ fun ChestCard(tile: Boolean, modifier: Modifier = Modifier) {
     val ready = s == "ready"
     val ico = biRes(if (s == "opened") "check" else if (ready) "gift" else "lock")
     val onClick = { if (ready) Rewards.openChest() }
-    EvlCard(modifier, onClick = onClick, border = if (ready) C.warn else C.line, pad = if (tile) 14.dp else 18.dp) {
+    EvlCard(modifier, onClick = onClick, border = if (ready) C.warn else Color.Transparent, pad = if (tile) 14.dp else 18.dp) {
         if (tile) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 ActionIco(ico, ready)
@@ -124,8 +124,7 @@ fun ChestCard(tile: Boolean, modifier: Modifier = Modifier) {
 fun ActionIco(res: Int, hot: Boolean = false, size: Int = 50) {
     val shape = RoundedCornerShape(14.dp)
     Box(
-        Modifier.size(size.dp).clip(shape).background(if (C.dark) Color.Black else if (hot) C.warnSoft else C.accentSoft)
-            .then(if (C.dark) Modifier.border(1.dp, if (hot) C.warn else C.line, shape) else Modifier),
+        Modifier.size(size.dp).clip(shape).background(if (hot) C.warnSoft else C.accentSoft),
         contentAlignment = Alignment.Center
     ) { Bi(res, (size * 0.5f).dp, if (hot) C.warn else C.accent) }
 }

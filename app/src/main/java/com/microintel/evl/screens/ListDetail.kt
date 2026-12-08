@@ -32,7 +32,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -55,12 +54,6 @@ private val MODES = listOf(Triple("mixed", "Learn", Ic.mixed), Triple("flash", "
 private val MODE_ROWS = MODES.chunked(2)
 private const val DAY = 86_400_000L
 
-private val GUIDE_STEPS = listOf(
-    "Learn the new words" to "Tap Reveal to see the meaning. Don't know it? Tap Again, it comes back until you get it.",
-    "Review when words are due" to "Each word returns tomorrow, then a few days later. Right answers move it up.",
-    "All words learnt" to "Get each word right once and it turns green. All green means the list is complete. Keep reviewing to master them."
-)
-
 /** Everything a word row needs, precomputed once per change. Equal rows are skipped on recomposition. */
 @Immutable
 private data class RowData(val id: String, val word: String, val level: String, val right: Int, val wrong: Int, val seen: Boolean, val pos: Int)
@@ -76,22 +69,11 @@ private fun nextReviewText(words: List<Word>): String {
 
 @Composable
 private fun Guide(s: com.microintel.evl.data.ListStats) {
-    val stage = if (s.learnt == s.total) 2 else if (s.new > 0) 0 else 1
     EvlCard(Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             T("Your plan", 16, bold = true)
             ListBar(s, thick = true)
             ListLegend(s)
-            GUIDE_STEPS.forEachIndexed { i, (title, text) ->
-                val done = i < stage || stage == 2
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (done) Bi(Ic.check, 16.dp, C.good)
-                        T(title, 15, bold = true, color = if (done || i == stage) C.text else C.muted)
-                    }
-                    if (i == stage) Muted(text, 14, Modifier.padding(top = 2.dp))
-                }
-            }
         }
     }
 }
@@ -129,14 +111,17 @@ private fun Dock(nav: NavController, listId: Int, s: com.microintel.evl.data.Lis
 private fun WordRow(d: RowData) {
     var open by rememberSaveable(d.id) { mutableStateOf(false) }
     val shape = STACK_SHAPES[d.pos]
-    Column(Modifier.fillMaxWidth().clip(shape).background(C.surface).border(1.dp, C.line, shape)) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 2.dp).background(C.surface, shape)) {
         Row(
             Modifier.fillMaxWidth().tap { open = !open }.padding(start = 14.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             StatusDot(d.level)
             T(d.word, 17, bold = true, modifier = Modifier.weight(1f))
-            if (d.seen) Muted("${d.right}✓ ${d.wrong}✗", 13)
+            if (d.seen) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                Muted("${d.right}", 13); Bi(Ic.check, 13.dp, C.muted)
+                Muted("${d.wrong}", 13); Bi(Ic.x, 10.dp, C.muted)
+            }
             FamilyButton(d.word)
             IconBtn(Ic.volume, { Speech.speak(d.word, true) })
         }
@@ -191,14 +176,18 @@ fun ListScreen(nav: NavController, id: Int) {
     }
     var practice by rememberSaveable { mutableStateOf(false) }
     var confirmReset by remember { mutableStateOf(false) }
+    var askAi by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)) {
             item(key = "back", contentType = "back") { BackLink("Lists") { nav.popBackStack() } }
             item(key = "head", contentType = "head") {
-                Column(Modifier.padding(bottom = 14.dp)) {
-                    T("List ${L.id}", 30, bold = true)
-                    Muted("${s.read} opened · ${s.learnt} learnt · ${s.mastered} mastered", 15)
+                Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        T("List ${L.id}", 30, bold = true)
+                        Muted("${s.read} opened · ${s.learnt} learnt · ${s.mastered} mastered", 15)
+                    }
+                    IconBtn(Ic.stars, { askAi = true }, size = 48.dp, iconSize = 24.dp, tint = C.accent, bg = C.accentSoft)
                 }
             }
             item(key = "guide", contentType = "guide") { Guide(s) }
@@ -241,9 +230,10 @@ fun ListScreen(nav: NavController, id: Int) {
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(C.line))
         Dock(nav, L.id, s, stage, whenText)
     }
+
+    if (askAi) AskAiDialog(L.words) { askAi = false }
 
     if (confirmReset) AlertDialog(
         onDismissRequest = { confirmReset = false },

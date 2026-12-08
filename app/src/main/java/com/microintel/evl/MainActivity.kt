@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,9 +25,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
+import kotlin.math.abs
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -79,6 +83,7 @@ private fun Root() {
     var boot by remember { mutableStateOf("loading") }       // loading | ready | error
     var err by remember { mutableStateOf("") }
     var attempt by remember { mutableIntStateOf(0) }
+    var splashDone by rememberSaveable { mutableStateOf(false) }
     val systemDark = (ctx.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
 
     LaunchedEffect(attempt) {
@@ -96,16 +101,13 @@ private fun Root() {
     }
 
     Box(Modifier.fillMaxSize().background(C.bg)) {
-        when (boot) {
-            "ready" -> { AppShell(); FxHost() }
-            "error" -> Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        when {
+            boot == "error" -> Column(Modifier.fillMaxSize().statusBarsPadding()) {
                 StateView("error", "Failed to load", "Retry") { attempt++ }
                 Muted(err, 12, Modifier.padding(16.dp))
             }
-            else -> Column(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                Image(painterResource(R.drawable.logo), null, Modifier.size(170.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(38.dp)))
-                StateView("loading")
-            }
+            boot == "ready" && splashDone -> { AppShell(); FxHost() }
+            else -> Splash { splashDone = true }      // stays until the animation ends and data is loaded
         }
     }
 }
@@ -140,7 +142,23 @@ private fun AppShell() {
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            Box(Modifier.weight(1f)) {
+            // swipe left / right on a main tab to move to the next / previous one
+            val goTab: (String) -> Unit = { r ->
+                if (r == "home") nav.popBackStack("home", false)
+                else nav.navigate(r) { popUpTo("home") { saveState = true }; launchSingleTop = true; restoreState = true }
+            }
+            val swipe = Modifier.pointerInput(route) {
+                val at = TABS.indexOfFirst { it.first == route }
+                if (at < 0) return@pointerInput            // not a main tab (list, quiz, reels player...)
+                var dx = 0f
+                detectHorizontalDragGestures(
+                    onDragStart = { dx = 0f },
+                    onDragEnd = {
+                        if (abs(dx) > 72.dp.toPx()) TABS.getOrNull(if (dx < 0) at + 1 else at - 1)?.let { goTab(it.first) }
+                    }
+                ) { _, amount -> dx += amount }
+            }
+            Box(Modifier.weight(1f).then(swipe)) {
                 NavHost(nav, startDestination = "home") {
                     composable("home") { HomeScreen(nav) }
                     composable("lists") { ListsScreen(nav) }
@@ -170,10 +188,7 @@ private fun AppShell() {
                     composable("study/{list}/{mode}") { StudyScreen(nav, it.arguments!!.getString("list")!!, it.arguments!!.getString("mode")!!) }
                 }
             }
-            if (!immersive) TabBar(tab) { r ->
-                if (r == "home") nav.popBackStack("home", false)
-                else nav.navigate(r) { popUpTo("home") { saveState = true }; launchSingleTop = true; restoreState = true }
-            }
+            if (!immersive) TabBar(tab, goTab)
         }
         FamilyHost()
         ToastHost(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = if (immersive) 24.dp else 82.dp))
@@ -183,7 +198,6 @@ private fun AppShell() {
 @Composable
 private fun TabBar(active: String, onTab: (String) -> Unit) {
     Column(Modifier.fillMaxWidth().background(if (C.dark) androidx.compose.ui.graphics.Color.Black else C.surface)) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(C.line))
         Row(Modifier.fillMaxWidth().navigationBarsPadding().height(58.dp)) {
             TABS.forEach { (route, label, icons) ->
                 val on = route == active

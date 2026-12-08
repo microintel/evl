@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -92,7 +93,7 @@ fun Modifier.reportCenter(set: (Offset) -> Unit): Modifier = this.onGloballyPosi
 /* ---------- cards ---------- */
 @Composable
 fun EvlCard(
-    modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, bg: Color = C.surface, border: Color = C.line,
+    modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, bg: Color = C.surface, border: Color = Color.Transparent,
     pad: Dp = 18.dp, content: @Composable () -> Unit
 ) {
     val shape = RoundedCornerShape(18.dp)
@@ -127,14 +128,14 @@ enum class BtnKind { Normal, Primary, Good, Bad, Ghost }
 @Composable
 fun EvlButton(
     label: String, onClick: () -> Unit, modifier: Modifier = Modifier, kind: BtnKind = BtnKind.Normal,
-    enabled: Boolean = true, icon: Int? = null, selected: Boolean = false, wide: Boolean = false
+    enabled: Boolean = true, icon: Int? = null, selected: Boolean = false, wide: Boolean = false, iconEnd: Int? = null
 ) {
     val (bg, fg, bd) = when (kind) {
         BtnKind.Primary -> Triple(C.accent, C.accentInk, Color.Transparent)
         BtnKind.Good -> Triple(C.good, C.accentInk, Color.Transparent)
         BtnKind.Bad -> Triple(C.badSoft, C.bad, Color.Transparent)
         BtnKind.Ghost -> Triple(Color.Transparent, C.muted, Color.Transparent)
-        else -> Triple(C.surface, C.text, C.line)
+        else -> Triple(C.surface2, C.text, Color.Transparent)
     }
     val shape = RoundedCornerShape(14.dp)
     Row(
@@ -145,26 +146,31 @@ fun EvlButton(
     ) {
         if (icon != null) { Bi(icon, 18.dp, fg); Spacer(Modifier.width(8.dp)) }
         T(label, 16, color = fg, weight = FontWeight.SemiBold, maxLines = 1)
+        if (iconEnd != null) { Spacer(Modifier.width(8.dp)); Bi(iconEnd, 16.dp, fg) }
     }
 }
 
 @Composable
 fun IconBtn(res: Int, onClick: () -> Unit, size: Dp = 44.dp, iconSize: Dp = 22.dp, tint: Color = C.muted, bg: Color = Color.Transparent, modifier: Modifier = Modifier, bordered: Boolean = false) {
     Box(
-        modifier.size(size).clip(CircleShape).background(bg).then(if (bordered) Modifier.border(1.dp, C.line, CircleShape) else Modifier).clickable(onClick = onClick),
+        modifier.size(size).clip(CircleShape).background(bg).clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) { Bi(res, iconSize, tint) }
 }
 
 @Composable
-fun Chip(label: String, on: Boolean = false, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
+fun Chip(label: String, on: Boolean = false, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier, iconEnd: Int? = null) {
     val shape = RoundedCornerShape(99.dp)
     Box(
-        modifier.height(36.dp).clip(shape).background(if (on) C.accent else if (onClick == null && C.dark) Color.Black else C.surface)
-            .border(1.dp, if (on) Color.Transparent else C.line, shape)
+        modifier.height(36.dp).clip(shape).background(if (on) C.accent else C.surface2)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center
-    ) { T(label, 14, color = if (on) C.accentInk else C.text, weight = FontWeight.SemiBold, maxLines = 1) }
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            T(label, 14, color = if (on) C.accentInk else C.text, weight = FontWeight.SemiBold, maxLines = 1)
+            if (iconEnd != null) { Spacer(Modifier.width(4.dp)); Bi(iconEnd, 11.dp, C.bad) }
+        }
+    }
 }
 
 @Composable
@@ -182,11 +188,11 @@ fun ChipWrap(content: @Composable () -> Unit) {
 @Composable
 fun <V> Seg(options: List<Pair<V, String>>, current: V, onPick: (V) -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(12.dp)
-    Row(modifier.clip(shape).background(if (C.dark) Color.Black else C.surface2).then(if (C.dark) Modifier.border(1.dp, C.line, shape) else Modifier).padding(3.dp)) {
+    Row(modifier.clip(shape).background(C.surface2).padding(3.dp)) {
         options.forEach { (v, label) ->
             val on = v == current
             Box(
-                Modifier.height(34.dp).clip(RoundedCornerShape(9.dp)).background(if (on) (if (C.dark) C.surface2 else C.surface) else Color.Transparent)
+                Modifier.height(34.dp).clip(RoundedCornerShape(9.dp)).background(if (on) (if (C.dark) C.line else C.bg) else Color.Transparent)
                     .clickable { onPick(v) }.padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center
             ) { T(label, 14, color = if (on) C.text else C.muted, weight = FontWeight.SemiBold, maxLines = 1) }
@@ -198,7 +204,7 @@ fun <V> Seg(options: List<Pair<V, String>>, current: V, onPick: (V) -> Unit, mod
 fun EvlSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
     Box(
         Modifier.width(50.dp).height(30.dp).clip(RoundedCornerShape(99.dp)).background(if (checked) C.good else C.surface2)
-            .border(1.dp, if (checked) Color.Transparent else C.line, RoundedCornerShape(99.dp)).clickable { onChange(!checked) }.padding(3.dp),
+            .clickable { onChange(!checked) }.padding(3.dp),
         contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
     ) { Box(Modifier.size(22.dp).clip(CircleShape).background(Color.White)) }
 }
@@ -251,7 +257,13 @@ fun StatusDot(level: String, size: Dp = 10.dp) {
         "learnt" -> mix(C.good, C.surface2, 0.62f) to C.good
         else -> Color.Transparent to C.line
     }
-    Box(Modifier.size(size).clip(CircleShape).background(bg).border(2.dp, bd, CircleShape))
+    // drawn directly: no clip layer per dot, so lists scroll more cheaply
+    Box(Modifier.size(size).drawBehind {
+        val r = this.size.minDimension / 2
+        val line = 2.dp.toPx()
+        drawCircle(bg, r)
+        drawCircle(bd, r - line / 2, style = Stroke(line))
+    })
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -282,7 +294,7 @@ fun StateView(kind: String, label: String? = null, actionLabel: String? = null, 
 
 @Composable
 fun BigIcon(res: Int, size: Dp = 80.dp, iconSize: Dp = 40.dp) {
-    Box(Modifier.size(size).clip(CircleShape).background(C.goodSoft).then(if (C.dark) Modifier.border(1.dp, C.line, CircleShape) else Modifier), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(size).clip(CircleShape).background(C.goodSoft), contentAlignment = Alignment.Center) {
         Bi(res, iconSize, C.good)
     }
 }
@@ -324,7 +336,7 @@ fun DefBlock(def: Entry?, count: Int = 2, word: String = "") {
 @Composable
 fun Pos(text: String) {
     val shape = RoundedCornerShape(6.dp)
-    Box(Modifier.clip(shape).background(if (C.dark) Color.Black else C.accentSoft).then(if (C.dark) Modifier.border(1.dp, C.line, shape) else Modifier).padding(horizontal = 8.dp, vertical = 1.dp)) {
+    Box(Modifier.clip(shape).background(C.accentSoft).padding(horizontal = 8.dp, vertical = 1.dp)) {
         T(text, 12, bold = true, color = C.accent)
     }
 }
